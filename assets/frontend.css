@@ -1,0 +1,122 @@
+/* Container */
+.wsmb-frontend { margin: 16px 0; }
+.wsmb-front-body { min-height: 120px; }
+
+/* Mehr-Monats-Layout */
+.wsmb-multi{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+
+/* Monatsraster */
+.wsmb-month{border:1px solid #e5e7eb;border-radius:6px;overflow:hidden;background:#fff}
+.wsmb-month-header{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f3f4f6;padding:6px 10px;font-weight:600
+}
+.wsmb-month-title{font-weight:600}
+.wsmb-nav-btn{
+  appearance:none;border:1px solid #ddd;background:#fff;border-radius:4px;
+  padding:2px 8px;cursor:pointer;line-height:1
+}
+.wsmb-nav-btn:hover{background:#f9fafb}
+.wsmb-nav-btn:focus-visible{outline:2px solid #0055a5;outline-offset:2px}
+
+.wsmb-weekdays,.wsmb-days{display:grid;grid-template-columns:repeat(7,1fr)}
+.wsmb-wd{padding:6px 8px;background:#fafafa;border-bottom:1px solid #eee;font-size:12px;text-align:center}
+.wsmb-day{
+  min-height:34px;border-bottom:1px solid #f0f0f0;border-right:1px solid #f0f0f0;
+  position:relative;user-select:none;
+}
+.wsmb-day:nth-child(7n){border-right:0}
+.wsmb-day.empty{background:#fafafa}
+.wsmb-day span{position:absolute;top:4px;left:6px;font-size:12px}
+
+/* Status-Farben (Frontend) */
+.wsmb-day.status-booked{background:#ff6600;color:#fff}
+.wsmb-day.status-outlet{background:#e31111;color:#fff}
+.wsmb-day.status-free{background:#fff;color:#000}
+
+/* Anfrage (vorläufig) – gelb markiert */
+.wsmb-day.status-request{
+  background:#fff3cd;
+  color:#5c3d00;
+  border:2px dashed #f59e0b;
+  box-sizing:border-box;
+}
+
+/* Wochenende */
+.wsmb-day.weekend{
+  background:#333 !important;color:#ccc !important;
+}
+.wsmb-day.weekend span{color:#ccc}
+
+/* Global gesperrt */
+.wsmb-day.global-block{ position:relative; }
+.wsmb-day.global-block::after{
+  content:""; position:absolute; inset:0;
+  background: repeating-linear-gradient(-45deg, rgba(255,193,7,.55) 0 10px, rgba(255,193,7,.85) 10px 20px);
+  pointer-events:none; border: 2px solid #ffc107; box-sizing:border-box;
+}
+
+/* Overflow-Folgemonat leicht absoften */
+.wsmb-day.next-month{opacity:.7}
+
+/* Vorrang über Wochenende */
+.wsmb-day.weekend.status-booked{ background:#ff6600 !important; color:#fff !important; background-image:none !important; }
+.wsmb-day.weekend.status-outlet{ background:#e31111 !important; color:#fff !important; background-image:none !important; }
+.wsmb-day.weekend.status-request{ background:#fff3cd !important; color:#5c3d00 !important; border:2px dashed #f59e0b !important; }
+
+/* Disabled-Handling */
+.wsmb-day.disabled { pointer-events: none; }
+.wsmb-day.disabled:not(.status-booked):not(.status-request):not(.status-outlet) { opacity:.55; filter:grayscale(1); }
+.wsmb-day.status-booked.disabled,
+.wsmb-day.status-request.disabled,
+.wsmb-day.status-outlet.disabled { opacity:1; filter:none; }
+.wsmb-day.disabled span { text-decoration: line-through; }
+
+/* Buchungs-Panel */
+.wsmb-booking-panel {
+  margin-top: 16px; padding: 12px;
+  border: 1px solid #e5e7eb; border-radius: 8px; background: #fafafa;
+}
+.wsmb-booking-row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.wsmb-booking-row label { display: flex; flex-direction: column; font-weight: 600; gap: 6px; }
+.wsmb-booking-row input[type="date"] {
+  padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; background:#fff;
+}
+.wsmb-booking-row input[type="date"]:focus-visible{ outline:2px solid #0055a5; outline-offset:2px; }
+.wsmb-book-btn {
+  padding: 10px 16px; background: #0055a5; color: #fff; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+.wsmb-book-btn:hover { background:#004387; }
+.wsmb-book-btn:disabled { opacity: .6; cursor: not-allowed; }
+.wsmb-booking-hint { margin-top: 8px; font-size: 0.95em; color: #555; }
+.wsmb-booking-error { margin-top: 8px; color: #b91c1c; font-weight: 600; }
+.wsmb-booking-ok { margin-top: 8px; color: #065f46; font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 640px){
+  .wsmb-multi{ flex-direction:column; }
+}
+
+/* OVERRIDE: 2 Monate nebeneinander über die volle Breite, gleich groß */
+.wsmb-multi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Kachel darf schrumpfen/expandieren */
+.wsmb-month {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Mobil: untereinander */
+@media (max-width: 768px) {
+  .wsmb-multi { grid-template-columns: 1fr; }
+}
